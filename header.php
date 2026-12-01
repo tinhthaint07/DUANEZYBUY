@@ -14,13 +14,14 @@ $curCat = $_GET['cat'] ?? ''; ?>
 <body>
 <header class="top">
   <a class="logo" href="index.php">Ezy<b>Buy</b></a>
-  <form class="search" action="index.php">
-    <select name="cat">
+  <form class="search" id="search-form" role="search" action="index.php">
+    <select name="cat" aria-label="Danh mục sản phẩm">
       <option value="">Tất cả</option>
-      <?php foreach ($cats as $c): ?><option <?= $c === $curCat ? 'selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?>
+      <?php foreach ($cats as $c): ?><option value="<?= e($c) ?>" <?= $c === $curCat ? 'selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?>
     </select>
-    <input name="q" placeholder="Tìm sản phẩm trên EzyBuy" value="<?= e($_GET['q'] ?? '') ?>">
-    <button>Tìm</button>
+    <input id="search-input" name="q" type="search" placeholder="Bạn muốn tìm sản phẩm nào?" value="<?= e($_GET['q'] ?? '') ?>" autocomplete="off" aria-label="Tìm sản phẩm" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false">
+    <button type="submit" aria-label="Tìm kiếm">Tìm</button>
+    <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Sản phẩm gợi ý" hidden></div>
   </form>
   <nav>
     <?php if (isset($_SESSION['user'])): ?>
